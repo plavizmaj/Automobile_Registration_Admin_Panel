@@ -1,0 +1,120 @@
+﻿<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <title>Index</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        table, th, td {
+            border: 1px solid black;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        .actions a {
+            margin-right: 10px;
+            color: #007BFF;
+            text-decoration: none;
+        }
+
+            .actions a:hover {
+                text-decoration: underline;
+            }
+
+        .action-button {
+            background-color: #007BFF;
+            color: white;
+            padding: 10px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+            .action-button:hover {
+                background-color: #0056b3;
+            }
+
+        .button-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            margin-top: -10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Dobrodošli u aplikaciju za registraciju vozila</h1>
+
+    {% for table in tables %}
+    <h2 id="table-{{ table }}">{{ table }}</h2>
+    {% if table_data[table].error %}
+    <p style="color: red;">Došlo je do greške prilikom učitavanja tabele {{ table }}: {{ table_data[table].error }}</p>
+    {% else %}
+
+    <div class="button-container">
+        <a href="/{{ table }}/add" class="action-button">Dodaj novi zapis</a>
+
+        {% if table == 'RegistracioniList' %}
+        <form action="/azuriraj_vazeci_status" method="post">
+            <button type="submit" class="action-button">Ažuriraj važeći status</button>
+        </form>
+        {% endif %}
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                {% for column in table_data[table].columns %}
+                <th>{{ column }}</th>
+                {% endfor %}
+                <th>Akcije</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in table_data[table].rows %}
+            <tr>
+                {% for value in row %}
+                <td>{{ value }}</td>
+                {% endfor %}
+                <td class="actions">
+                    {% if table == 'StavkaUplatnice' %}
+                    <a href="/{{ table }}/update/{{ row[0] }}/{{ row[1] }}">Izmeni</a>
+                    <a href="/{{ table }}/delete/{{ row[0] }}/{{ row[1] }}">Obriši</a>
+                    {% else %}
+                    <a href="/{{ table }}/update/{{ row[0] }}">Izmeni</a>
+                    <a href="/{{ table }}/delete/{{ row[0] }}">Obriši</a>
+                    {% endif %}
+                    {% if table == 'Vozilo' %}
+                    <a href="/Vozilo/izracunaj_porez/{{ row[0] }}">Izračunaj porez</a>
+                    {% endif %}
+                    {% if table == 'Uplatnica' %}
+                    <a href="/Uplatnica/izracunaj_ukupan_iznos/{{ row[0] }}">Izračunaj iznos</a>
+                    {% endif %}
+                    {% if table == 'PolisaOsiguranja' %}
+                    <a href="/PolisaOsiguranja/izracunaj_konacni/{{ row[0] }}">Izračunaj iznos</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+    {% endfor %}
+</body>
+</html>

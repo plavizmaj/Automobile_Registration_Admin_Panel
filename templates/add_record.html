@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <title>Dodaj zapis u {{ table_name }}</title>
+    <style>
+        .home-button {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #007BFF;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+            .home-button:hover {
+                background-color: #0056b3;
+            }
+
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+            button:hover {
+                background-color: #218838;
+            }
+
+        p {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <a href="/#table-{{ table_name }}" class="home-button">Početna</a>
+    <h1>Dodaj zapis u tabeli: {{ table_name }}</h1>
+
+    {% if error_message %}
+    <p style="color: red;">{{ error_message }}</p>
+    {% endif %}
+    {% if success_message %}
+    <p style="color: green;">{{ success_message }}</p>
+    {% endif %}
+
+    <form method="POST">
+        {% for column in columns %}
+        <label for="{{ column }}">{{ column.replace('_', ' ').capitalize() }}:</label>
+        <input name="{{ column }}"
+               id="{{ column }}"
+               type="{%- if 'datum' in column.lower() or 'vazi_do' in column.lower() -%}date{%- else -%}text{%- endif -%}">
+        {% endfor %}
+        <button type="submit">Dodaj</button>
+    </form>
+</body>
+</html>

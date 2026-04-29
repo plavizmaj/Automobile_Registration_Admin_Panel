@@ -1,0 +1,39 @@
+﻿<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <title>Greška</title>
+    <style>
+        .error-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            border: 1px solid #ff4444;
+            border-radius: 5px;
+            background-color: #ffe6e6;
+        }
+
+        .error-message {
+            color: #ff0000;
+            font-size: 18px;
+        }
+
+        .home-button {
+            display: inline-block;
+            margin-top: 20px;
+            background-color: #007BFF;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="error-container">
+        <h1>Došlo je do greške!</h1>
+        <p class="error-message">{{ error_message }}</p>
+        <a href="/#table-{{ table_name }}" class="home-button">Vrati se na početnu</a>
+    </div>
+</body>
+</html>
